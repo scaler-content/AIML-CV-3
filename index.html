@@ -208,6 +208,7 @@ footer{background:var(--g900);color:var(--g200);text-align:center;padding:28px 2
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/*CSS*/
 .chart{width:100%;height:auto;display:block;touch-action:pan-y}
 .chart text{font-family:var(--sans);fill:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 4px;font-size:.85rem;font-weight:600}
@@ -233,21 +234,41 @@ footer{background:var(--g900);color:var(--g200);text-align:center;padding:28px 2
 .step6 li{counter-increment:s;display:flex;gap:12px;margin:6px 0}
 .step6 li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--g700);color:#fff;font:700 .85rem var(--sans);display:grid;place-items:center}
 
-.blk{flex:1 1 90px;border:2px solid var(--g700);border-radius:12px;padding:10px 8px;text-align:center;background:var(--g100);font-size:.82rem;min-width:84px}
-.blk b{display:block;font-size:.88rem;color:var(--g900)}
-.blk .st{display:block;margin-top:4px;font:700 .72rem var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.blk.fz{background:var(--sand);border-style:dashed;border-color:var(--sand-d);color:var(--muted)}
-.blk.fz b{color:var(--muted)}
-.blk.hd{background:var(--g700);color:#fff}.blk.hd b{color:#fff}
-.tree{font:.9rem/1.6 var(--mono);background:var(--g900);color:#EFE9D4;border-radius:12px;padding:14px 18px;white-space:pre;overflow-x:auto}
-.dot{aspect-ratio:1;border-radius:6px;border:2px solid var(--g700);background:var(--g500);color:#fff;font:700 .7rem var(--mono);cursor:pointer}
-.dot.bad{background:var(--clay-100);color:var(--clay);border-color:var(--clay)}
-.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
-.chk input{margin-top:.45em;accent-color:var(--g700);width:18px;height:18px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center}
+.stat b{display:block;font:700 1.7rem var(--serif);color:var(--g900)}
+.stat span{font-size:.82rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.sv{width:100%;max-width:360px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+.sv text{font:700 5px var(--mono);fill:#18261F}
+.sv.im{max-width:300px}
+.sv.im text{font:700 26px var(--mono)}
+.chk{border:1px solid var(--line);border-left:5px solid var(--clay);background:var(--clay-100);border-radius:0 12px 12px 0;padding:10px 16px;margin:16px 0}
+.chk summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.chk summary:focus-visible{outline:3px solid var(--g500);outline-offset:3px}
+.chk p{margin:.5em 0 0}
+.math{text-align:center;font:700 1.1rem var(--serif);margin:10px 0;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+
+.mx{display:grid;grid-template-columns:repeat(var(--cols,6),1fr);gap:3px;max-width:var(--mw,300px);margin:8px 0}
+.mx>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);background:var(--paper);border-radius:5px;font:700 .72rem var(--mono);color:var(--ink);padding:0;min-width:0}
+.mx .w{background:var(--g200);border-color:var(--g700)}.mx .m{background:var(--g500);color:#fff;border-color:var(--g900)}.mx .bad{background:var(--clay-100);border-color:var(--clay);color:var(--clay)}
+.mx button{cursor:pointer}.mx button:focus-visible{outline:3px solid var(--g900);outline-offset:1px}.mx button[aria-pressed=true]{outline:3px solid var(--clay);outline-offset:1px}
+.fg{display:grid;grid-template-columns:repeat(28,1fr);gap:1px;max-width:336px;margin:8px 0;padding:2px;border:2px solid var(--line);border-radius:6px;background:var(--line);cursor:crosshair}
+.fg:focus-visible{outline:3px solid var(--g900);outline-offset:3px}
+.fg div{aspect-ratio:1;background:var(--paper)}.fg .s{background:var(--g900)}.fg .n{background:var(--g500)}.fg .v{background:var(--clay)}
+.vec{position:relative;height:26px;background:var(--sand);border:2px solid var(--line);border-radius:6px;margin:8px 0}
+.vec i{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--g500)}.vec i.s{background:var(--g900)}.vec i.v{background:var(--clay)}
+.split{display:flex;height:44px;border-radius:10px;overflow:hidden;border:2px solid var(--g900);margin:10px 0;font:700 .8rem var(--sans)}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;white-space:nowrap}
+.nm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.nm input[type=number]{width:96px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font:700 .95rem var(--mono);background:var(--paper);color:var(--ink)}
+.pn[hidden]{display:none}
+.shirt{max-width:260px}
+.mx .pad{background:var(--sand);border-style:dashed;color:var(--muted)}
+.mx .pos{background:var(--g200);border-color:var(--g700)}.mx .neg{background:var(--clay-100);border-color:var(--clay);color:var(--clay)}
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-in">
     <span class="brand">Computer Vision 3 post read</span>
@@ -258,18 +279,18 @@ footer{background:var(--g900);color:var(--g200);text-align:center;padding:28px 2
 
 <div class="hero">
   <div class="hero-in">
-    <div class="kicker">Computer Vision · Transfer learning</div>
+    <div class="kicker">Computer Vision · Taming overfitting</div>
     <h1>Computer Vision 3 post read</h1>
-    <p class="lede">Borrow knowledge, build faster. How a CNN pretrained on millions of images can solve a small landmark-recognition problem, and how to do it without fooling yourself.</p>
+    <p class="lede">A CNN can score well on the images it trained on and still stumble on new ones, like an employee who memorised every product photo but is confused by the same T-shirt under different lighting. This read shows how to diagnose that gap and how to reduce it with a smaller classifier head, regularization and data augmentation, using the Fashion-MNIST CNN in PyTorch.</p>
     <div class="obj">
-      <h2>By the end you will be able to</h2>
+      <h2>Learning outcomes</h2>
       <ol>
-        <li>Explain transfer learning and why pretrained models help when labeled data is limited</li>
-        <li>Distinguish feature extraction (freeze the backbone) from fine-tuning (unfreeze selected pretrained layers)</li>
-        <li>Explain why the final classification head must match the number of target classes</li>
-        <li>Prepare images using the preprocessing expected by an ImageNet-pretrained model</li>
-        <li>Compare a scratch model and a transfer-learning model fairly using validation and test data</li>
-        <li>Diagnose common transfer-learning mistakes</li>
+        <li>Keep training, validation and test data in their proper roles</li>
+        <li>Recognise overfitting from training and validation curves</li>
+        <li>See how Flatten inflates the dense head and how Global Average Pooling shrinks it</li>
+        <li>L1, L2, dropout, batch normalization, early stopping and learning-rate scheduling</li>
+        <li>Label-preserving data augmentation</li>
+        <li>Compare configurations honestly using validation and test metrics</li>
       </ol>
     </div>
   </div>
@@ -277,367 +298,284 @@ footer{background:var(--g900);color:var(--g200);text-align:center;padding:28px 2
 
 <main>
 
-<!-- 1 HOOK -->
-<section class="sec" id="hook" aria-labelledby="h-hook" data-nav="The problem">
-  <div class="sec-head"><span class="num">01</span><h2 class="t" id="h-hook">The 10-class landmark problem</h2></div>
-  <p>If a CNN has already learned useful visual features from millions of images, should we train all of those weights from zero for our small landmark dataset?</p>
-  <p>Imagine a landmark-recognition app. The training set has only about 70 images per class, across 10 landmark categories. A large CNN trained from scratch may struggle, because it must learn edges, textures, shapes <i>and</i> landmark-specific patterns from that small dataset.</p>
-  <div class="quiz" data-quiz="q0"></div>
-  <div class="callout"><b class="lab">Connecting to the overfitting lesson</b><p>High training accuracy is not enough. Transfer learning can improve sample efficiency, but it does not remove the need for validation, careful splits, or generalization checks.</p></div>
-</section>
-
-<!-- 2 WHAT IS TL -->
-<section class="sec" id="what" aria-labelledby="h-what" data-nav="What is TL">
-  <div class="sec-head"><span class="num">02</span><h2 class="t" id="h-what">What is transfer learning?</h2></div>
-  <p>Transfer learning reuses knowledge learned on a <b>source task</b> to help solve a related <b>target task</b>.</p>
-  <ul>
-    <li><b>Source task:</b> classify many ImageNet categories.</li>
-    <li><b>Target task:</b> classify 10 kinds of famous landmarks.</li>
-    <li><b>Reusable knowledge:</b> early visual patterns such as edges, corners, textures, and shapes.</li>
-    <li><b>Task-specific part:</b> the final classifier that maps features to the target landmark labels.</li>
-  </ul>
-
-  <div class="viz" id="swap-viz">
-    <p class="vt">Visualizer · Reuse the backbone, swap the head</p>
-    <p class="vd">ImageNet images train a pretrained CNN. We keep the backbone and attach a new classifier head for 10 landmark classes.</p>
-    <div class="controls"><div class="seg" id="sw-seg" role="group" aria-label="Model"></div></div>
-    <div class="pipe" id="sw-pipe"></div>
-    <div class="readout" id="sw-read" aria-live="polite"></div>
-  </div>
-
-  <h3>Why does this help?</h3>
-  <p>A CNN trained on a large dataset has already learned useful filters. Reusing those weights can:</p>
-  <ul><li>reduce the amount of task-specific data needed;</li><li>shorten training time;</li><li>provide a stronger starting point than random initialization.</li></ul>
-  <div class="callout warm"><b class="lab">Important</b><p>Transfer learning is not guaranteed to win. It depends on the similarity between source and target images, data quality, preprocessing, and how the model is adapted.</p></div>
-  <p>Does a pretrained model already know the names of our 10 landmarks? <b>No.</b> Its original classifier predicts source-dataset classes, so we replace the final head to predict our target classes.</p>
-</section>
-
-<!-- 3 HIERARCHY -->
-<section class="sec" id="hier" aria-labelledby="h-hier" data-nav="Feature hierarchy">
-  <div class="sec-head"><span class="num">03</span><h2 class="t" id="h-hier">CNNs learn a hierarchy of features</h2></div>
-  <p>A useful intuition is that CNN layers learn increasingly task-specific patterns. Step through the network below to see which parts are natural to keep and which to replace.</p>
-  <div class="viz" id="hier-viz">
-    <p class="vt">Visualizer · Depth explorer</p>
-    <div class="pipe" id="hi-pipe"></div>
-    <div class="readout" id="hi-read" aria-live="polite"></div>
-  </div>
-  <div class="callout"><b class="lab">Note</b><p>These are tendencies, not rigid rules. Individual filters are not guaranteed to have a human-interpretable meaning.</p></div>
-  <div class="quiz" data-quiz="q1"></div>
-</section>
-
-<!-- 4 STRATEGIES -->
-<section class="sec" id="strat" aria-labelledby="h-strat" data-nav="Two strategies">
-  <div class="sec-head"><span class="num">04</span><h2 class="t" id="h-strat">Two strategies: feature extraction vs. fine-tuning</h2></div>
-  <div class="row">
-    <div class="col"><div class="mini"><b>Strategy 1 · Feature extraction</b><ul style="margin:.4em 0 0"><li>Keep the pretrained backbone <b>frozen</b>.</li><li>Train only the new classifier head.</li><li>Usually faster and less prone to overfitting on very small datasets.</li><li>A strong first baseline.</li></ul></div></div>
-    <div class="col"><div class="mini c2"><b>Strategy 2 · Fine-tuning</b><ul style="margin:.4em 0 0"><li>Start from pretrained weights.</li><li><b>Unfreeze</b> some or all pretrained layers and continue training.</li><li>Can adapt features to the target domain.</li><li>Needs care: a small learning rate for pretrained layers, and monitor validation.</li></ul></div></div>
-  </div>
-
-  <div class="viz" id="unf-viz">
-    <p class="vt">Visualizer · How much of VGG16 is trainable?</p>
-    <p class="vd">VGG16 has five convolutional blocks. Move the slider to unfreeze the last <i>k</i> blocks; the new head is always trainable. Parameter counts are exact for torchvision's VGG16 with the 512-unit head used below.</p>
-    <div class="controls"><label for="unf-r">Unfrozen conv blocks</label><input type="range" id="unf-r" min="0" max="5" value="0"> <b class="mono" id="unf-v"></b></div>
-    <div class="pipe" id="unf-blocks" style="flex-wrap:wrap;align-items:stretch"></div>
-    <div class="bars" id="unf-bars"></div>
-    <div class="readout" id="unf-read" aria-live="polite"></div>
-  </div>
-
-  <div class="tw"><table>
-    <thead><tr><th>Question</th><th>Feature extraction</th><th>Fine-tuning</th></tr></thead>
-    <tbody>
-      <tr><td class="k">Backbone weights change?</td><td>No</td><td>Selected/all unfrozen weights change</td></tr>
-      <tr><td class="k">Trainable parameters</td><td>Fewer</td><td>More</td></tr>
-      <tr><td class="k">Compute cost</td><td>Usually lower</td><td>Usually higher</td></tr>
-      <tr><td class="k">Risk on a tiny dataset</td><td>Often lower</td><td>Can overfit more easily</td></tr>
-      <tr><td class="k">Best first try?</td><td>Usually yes</td><td>Try if validation suggests it may help</td></tr>
-    </tbody>
-  </table></div>
-  <div class="quiz" data-quiz="q2"></div>
-</section>
-
-<!-- 5 DATASET -->
-<section class="sec" id="data" aria-labelledby="h-data" data-nav="Dataset">
-  <div class="sec-head"><span class="num">05</span><h2 class="t" id="h-data">Dataset and experiment design</h2></div>
-  <p>This post uses a 10-class landmark dataset arranged in folders. <code>torchvision.datasets.ImageFolder</code> reads the subfolder names as labels.</p>
-  <div class="tree">New_landmark_images/
-├── train/
-│   ├── class_1/
-│   └── ...
-├── validation/
-│   ├── class_1/
-│   └── ...
-└── test/
-    ├── class_1/
-    └── ...</div>
-
-  <div class="viz" id="split-viz">
-    <p class="vt">Visualizer · Split sizes and class mapping</p>
-    <div class="bars" id="sp-bars"></div>
-    <div class="lbl" style="margin-top:14px">Class → index (identical in every split)</div>
-    <div class="controls" id="sp-cls" role="group" aria-label="Classes"></div>
+<!-- 1 -->
+<section class="sec" id="base" aria-labelledby="h-b" data-nav="Baseline recap">
+  <div class="sec-head"><span class="num">01</span><h2 class="t" id="h-b">The CNN that memorised the catalogue</h2></div>
+  <p>A model may learn details specific to its training examples instead of patterns that generalise. The question for this read: does the CNN from the last session work equally well on examples it has not trained on?</p>
+  <p>Our baseline is the same CNN as before: convolution, activation, pooling, flattening and dense classification. Accuracy gives an overall proportion correct, but it can hide which classes are difficult; a confusion matrix shows class-by-class errors.</p>
+  <h3>Split discipline</h3>
+  <div class="viz" id="sp-viz">
+    <p class="vt">Explorer · Who uses which split?</p>
+    <p class="vd">The 60,000 training images are divided with a fixed seed into 54,000 for training and 6,000 for validation; the 10,000 test images stay untouched.</p>
+    <div class="split" id="sp-bar" role="img" aria-label="Split of the data: 54,000 training, 6,000 validation, 10,000 test"></div>
+    <div class="controls"><div class="seg" id="sp-seg" role="group" aria-label="Split"></div></div>
     <div class="readout" id="sp-read" aria-live="polite"></div>
   </div>
-
-  <div class="viz" id="map-viz">
-    <p class="vt">Visualizer · Why the mapping must match</p>
-    <p class="vd">Toy example: the model predicts index 3 for an image of the Eiffel Tower. Does the evaluation agree?</p>
-    <div class="controls"><div class="seg" id="mp-seg" role="group" aria-label="Mapping"></div></div>
-    <div class="readout" id="mp-read" aria-live="polite"></div>
+  <div class="callout"><b class="lab">Rule</b><p>Never repeatedly tune decisions based on the test set; that makes the final test estimate optimistic.</p></div>
+  <div class="quiz" data-quiz="q1"></div>
+  <h3>The baseline, trained</h3>
+  <p>The baseline has 421,642 trainable parameters (Conv 1→32, Conv 32→64, Linear 3,136→128, Linear 128→10). The notebook calls <code>train_model</code> twice on the same model, four epochs each, so the weights keep improving across the second call. The chart shows both calls in one run of eight epochs.</p>
+  <div class="viz" id="bl-viz">
+    <p class="vt">Chart · Baseline CNN, epochs 1–8 (two consecutive 4-epoch calls)</p>
+    <div class="controls"><div class="seg" id="bl-seg" role="group" aria-label="Metric"></div></div>
+    <div id="bl-chart"></div>
   </div>
+  <div class="stats">
+    <div class="stat"><b>0.9162</b><span>Validation accuracy</span></div>
+    <div class="stat"><b>0.9135</b><span>Test accuracy</span></div>
+  </div>
+  <p class="cap">The confusion matrix in the notebook is an image and is not reproduced here.</p>
+  <details class="code"><summary>Code and output: loaders and baseline model</summary>
+<pre><code>val_idx, train_idx = perm[:6000], perm[6000:]      # seeded split
+train_loader = DataLoader(TensorDataset(x_train, y_train), batch_size=128, shuffle=True)
 
-  <h3>Before training, check</h3>
-  <div id="chk"></div>
-  <p>Inspect the data first: class imbalance or incorrect labels can make accuracy misleading.</p>
-  <p class="cap">Dataset file used in the source notebook: <a href="https://drive.google.com/uc?id=11LQILlalZGi_skLIipnpTyh-At77B_j6">Google Drive link</a> (it must contain <code>train/</code>, <code>validation/</code> and <code>test/</code>).</p>
-  <details class="code"><summary>Setup and data-inspection code</summary>
-<pre><code>import os, glob, random, zipfile, subprocess, sys
-import numpy as np
-import matplotlib.pyplot as plt
-from PIL import Image
-import torch, torch.nn as nn, torch.optim as optim
-from torch.utils.data import DataLoader
-from torchvision import datasets, transforms, models
-
-SEED = 42
-random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-raw_train = datasets.ImageFolder(os.path.join(DATA_DIR, "train"))
-raw_val = datasets.ImageFolder(os.path.join(DATA_DIR, "validation"))
-raw_test = datasets.ImageFolder(os.path.join(DATA_DIR, "test"))
-assert raw_train.class_to_idx == raw_val.class_to_idx == raw_test.class_to_idx, \
-    "Class mappings differ across splits. Check folder names."
-<span class="out">Train: 737 | Validation: 155 | Test: 43</span></code></pre></details>
+class BaselineCNN(nn.Module):
+    ...  # Conv2d(1,32,3,pad=1) → ReLU → MaxPool2d(2)
+         # Conv2d(32,64,3,pad=1) → ReLU → MaxPool2d(2)
+         # Flatten → Linear(64*7*7,128) → ReLU → Linear(128,10)
+<span class="out">Train: (54000, 1, 28, 28) Validation: (6000, 1, 28, 28) Test: (10000, 1, 28, 28)
+Trainable parameters: 421642
+Validation accuracy: 0.9162
+Test accuracy      : 0.9135</span></code></pre></details>
 </section>
 
-<!-- 6 PREPROCESSING -->
-<section class="sec" id="prep" aria-labelledby="h-prep" data-nav="Preprocessing">
-  <div class="sec-head"><span class="num">06</span><h2 class="t" id="h-prep">Preprocessing is part of the pretrained model</h2></div>
-  <p>Resizing to 224×224 and converting to tensors is only the minimum. For an ImageNet-pretrained torchvision VGG16, use the model's expected preprocessing: resize/crop as its weights specify, then normalize the channels with the ImageNet mean and standard deviation.</p>
-  <p><b>Why does this matter?</b> The pretrained model learned from inputs prepared in a particular way. Different scaling and normalization can shift the input distribution and reduce performance. The weights object supplies the recommended transform, which is safer than guessing.</p>
-
-  <div class="viz" id="prep-viz">
-    <p class="vt">Visualizer · What the preprocessing does to one pixel</p>
-    <p class="vd">The transform resizes to 256, crops to 224, then normalizes each channel as (value − mean) / std on 0–1 values. Enter a pixel (0–255).</p>
-    <div class="pipe"><div class="node io">Resize 256</div><span class="sep">→</span><div class="node io">Crop 224</div><span class="sep">→</span><div class="node io">To tensor (0–1)</div><span class="sep">→</span><div class="node io" style="border-style:solid;border-color:var(--g700);color:var(--g900)">Normalize</div></div>
-    <div class="tw"><table>
-      <thead><tr><th>Channel</th><th>Pixel (0–255)</th><th>Scaled</th><th>Mean</th><th>Std</th><th>Normalized</th></tr></thead>
-      <tbody id="pp-tab"></tbody>
-    </table></div>
-    <div class="controls" id="pp-pre"></div>
+<!-- 2 -->
+<section class="sec" id="over" aria-labelledby="h-o" data-nav="Overfitting">
+  <div class="sec-head"><span class="num">02</span><h2 class="t" id="h-o">Understanding overfitting</h2></div>
+  <p>Overfitting occurs when a model fits training examples very well but performs worse on unseen ones. Common evidence:</p>
+  <ul>
+    <li>Training accuracy keeps rising.</li>
+    <li>Validation accuracy stops improving or declines.</li>
+    <li>Training loss keeps falling while validation loss rises.</li>
+  </ul>
+  <p>A train–validation gap is a useful warning signal, but diagnose it alongside data quality, split design and preprocessing. High capacity alone is not overfitting; the evidence is behaviour on held-out examples.</p>
+  <h3>Causes</h3>
+  <p>A model with many trainable parameters can fit details and noise in the training set. Limited training data gives it fewer varied examples to learn from, and an unrepresentative dataset can leave important real-world variations unseen.</p>
+  <div class="viz" id="of-viz">
+    <p class="vt">Visualizer · What a diagnosing curve looks like</p>
+    <p class="vd">Illustrative shapes, not notebook data: drag the epoch to see how training and validation loss can part ways.</p>
+    <div class="controls"><label for="of-e">Epoch</label><input type="range" id="of-e" min="1" max="12" value="12" style="max-width:260px"><b class="mono" id="of-ev"></b></div>
+    <div id="of-chart"></div>
+    <div class="readout" id="of-read" aria-live="polite"></div>
   </div>
-<pre><code>weights = models.VGG16_Weights.IMAGENET1K_V1
-preprocess = weights.transforms()
-print(preprocess)
-<span class="out">ImageClassification(
-    crop_size=[224]
-    resize_size=[256]
-    mean=[0.485, 0.456, 0.406]
-    std=[0.229, 0.224, 0.225]
-    interpolation=InterpolationMode.BILINEAR
-)</span></code></pre>
+  <div class="quiz" data-quiz="q2"></div>
+  <details class="chk"><summary>Check yourself: why should the test set remain untouched during tuning?</summary><p>Repeated decisions based on test performance leak information from the test set and make the final estimate optimistic.</p></details>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="cx" aria-labelledby="h-x" data-nav="Complexity">
+  <div class="sec-head"><span class="num">03</span><h2 class="t" id="h-x">Reducing model complexity</h2></div>
+  <h3>How Flatten inflates the dense head</h3>
+  <p>Flatten turns every value in the final feature-map tensor into one long vector, and a dense layer then connects every flattened value to every output unit. With a 7 × 7 × 128 feature map, Flatten gives 6,272 values; connecting that to 256 dense units costs 6,272 × 256 + 256 parameters in that layer alone.</p>
+  <h3>Global Average Pooling</h3>
+  <p>GAP averages each channel across its spatial positions, so an (H, W, C) tensor becomes a vector of length C. It reduces dense-head parameters but discards exact spatial location. That can be fine for classification, and it is not always suitable when precise location matters.</p>
+  <div class="viz" id="gp-viz">
+    <p class="vt">Calculator · Flatten vs. Global Average Pooling</p>
+    <div class="controls">
+      <label for="gp-h">H</label><input type="number" id="gp-h" min="1" max="64" value="7" style="width:70px">
+      <label for="gp-w">W</label><input type="number" id="gp-w" min="1" max="64" value="7" style="width:70px">
+      <label for="gp-c">C</label><input type="number" id="gp-c" min="1" max="1024" value="128" style="width:80px">
+      <label for="gp-d">Dense units</label><input type="number" id="gp-d" min="1" max="4096" value="256" style="width:90px">
+    </div>
+    <div class="bars" id="gp-bars"></div>
+    <div class="readout" id="gp-read" aria-live="polite"></div>
+  </div>
+  <p>GAP also throws away <em>where</em> things are. Toggle the cells of this small illustrative 4 × 4 feature map: the average depends only on how much is active, not on where.</p>
+  <div class="viz" id="gm-viz">
+    <p class="vt">Visualizer · GAP keeps the amount, not the location</p>
+    <div class="controls"><button type="button" class="chip" id="gm-a">Active top-left</button><button type="button" class="chip" id="gm-b">Active bottom-right</button><button type="button" class="chip" id="gm-c">Clear</button></div>
+    <div class="mx" id="gm-g" style="--cols:4;--mw:200px"></div>
+    <div class="readout" id="gm-read" aria-live="polite"></div>
+  </div>
+  <h3>Where the parameters live</h3>
+  <p>Same feature extractor, three heads. More convolutional blocks give richer features but also add parameters and computation, so adding blocks is not by itself a complexity-reduction technique. Large dense heads dominate the count, while convolutions reuse local filters.</p>
+  <div class="viz" id="pl-viz">
+    <p class="vt">Visualizer · Parameters per layer</p>
+    <p class="vd">The notebook prints the totals; the per-layer split is derived from the layer shapes.</p>
+    <div class="controls"><div class="seg" id="pl-seg" role="group" aria-label="Model"></div></div>
+    <div class="bars" id="pl-bars"></div>
+    <div class="readout" id="pl-read" aria-live="polite"></div>
+  </div>
   <div class="quiz" data-quiz="q3"></div>
+  <details class="code"><summary>Code and output: Flatten vs. GAP</summary>
+<pre><code>flatten_features = H*W*C                         # 6272
+flatten_dense_params = flatten_features*dense_units + dense_units
+gap_dense_params = C*dense_units + dense_units
+<span class="out">Flatten feature length: 6272
+GAP feature length    : 128
+Dense params after Flatten: 1,605,888
+Dense params after GAP    : 33,024
+Parameter reduction factor: 48.63 x
+
+Flatten head : 421,642 parameters
+GAP head : 28,426 parameters
+Extra conv block + GAP : 87,914 parameters</span></code></pre></details>
 </section>
 
-<!-- 7 BUILD -->
-<section class="sec" id="build" aria-labelledby="h-build" data-nav="Build the model">
-  <div class="sec-head"><span class="num">07</span><h2 class="t" id="h-build">Build the transfer-learning model</h2></div>
-  <ol class="step6">
-    <li>Load pretrained VGG16 weights.</li>
-    <li>Freeze the pretrained parameters.</li>
-    <li>Replace the classifier so its output dimension equals the number of landmark classes.</li>
-    <li>Train only the new classifier at first.</li>
-  </ol>
-  <p>In PyTorch a frozen parameter has <code>requires_grad = False</code>; a new layer is trainable by default.</p>
-
-  <div class="viz" id="build-viz">
-    <p class="vt">Visualizer · Anatomy of the adapted VGG16</p>
-    <p class="vd">Select a part to see what stayed, what changed, and how many parameters it holds.</p>
-    <div class="pipe" id="bd-pipe"></div>
-    <div class="readout" id="bd-read" aria-live="polite"></div>
-    <div class="bars" id="bd-bars" style="margin-top:12px"></div>
+<!-- 4 -->
+<section class="sec" id="reg" aria-labelledby="h-r" data-nav="Regularization">
+  <div class="sec-head"><span class="num">04</span><h2 class="t" id="h-r">Regularization techniques</h2></div>
+  <p>Regularization discourages a model from relying too heavily on training-specific details. The techniques act in different ways and are not interchangeable.</p>
+  <h3>L1 and L2 penalties</h3>
+  <p>Each adds a penalty term to the original loss, where λ is the regularization strength and w<sub>i</sub> are the model weights.</p>
+  <div class="two">
+    <div class="callout"><b class="lab">L1 (Lasso)</b><div class="math">L<sub>total</sub> = L<sub>data</sub> + λ Σ |w<sub>i</sub>|</div><p>Encourages sparsity by pushing some weights towards exactly zero.</p></div>
+    <div class="callout warm"><b class="lab">L2 (Ridge)</b><div class="math">L<sub>total</sub> = L<sub>data</sub> + λ Σ w<sub>i</sub><sup>2</sup></div><p>Discourages excessively large weights; encourages smaller, more distributed values.</p></div>
   </div>
+  <div class="viz" id="pn-viz">
+    <p class="vt">Calculator · The penalty on a few weights</p>
+    <p class="vd">Illustrative weights and λ (not from the notebook). Edit the weights and compare how each penalty counts them.</p>
+    <div class="nm" id="pn-w"></div>
+    <div class="controls"><label for="pn-l">λ</label><input type="range" id="pn-l" min="0" max="100" value="10" style="max-width:220px"><b class="mono" id="pn-lv"></b></div>
+    <div class="bars" id="pn-bars"></div>
+    <div class="readout" id="pn-read" aria-live="polite"></div>
+  </div>
+  <p>In PyTorch, L2 is the optimizer's <code>weight_decay</code>; L1 is added to the loss by hand:</p>
+  <details class="code" open><summary>Code: L2 via weight_decay, L1 by hand</summary>
+<pre><code>optimizer = torch.optim.Adam(model.parameters(), lr=0.001, weight_decay=0.01)   # L2
 
-  <ul>
-    <li><b>Stayed the same:</b> the pretrained convolutional feature extractor.</li>
-    <li><b>Changed:</b> the final classifier, because the target task has a different number of classes.</li>
-    <li><b>Trainable:</b> new classifier parameters.</li>
-    <li><b>Frozen:</b> pretrained backbone parameters.</li>
-  </ul>
-  <p>This head uses a small hidden layer and dropout. A single linear output layer is also a valid design; the small head is a teaching choice, not a guarantee of higher accuracy.</p>
-  <details class="code"><summary>Code and output</summary>
-<pre><code>weights = models.VGG16_Weights.IMAGENET1K_V1
-model = models.vgg16(weights=weights)
-
-for param in model.parameters():
-    param.requires_grad = False          # freeze
-
-# VGG16's pooled feature vector has 512 * 7 * 7 = 25088 features for 224x224 inputs.
-model.classifier = nn.Sequential(
-    nn.Linear(25088, 512),
-    nn.ReLU(inplace=True),
-    nn.Dropout(p=0.3),
-    nn.Linear(512, num_classes)
-)
-model = model.to(device)
-<span class="out">Classes: 10
-Total parameters: 27,565,386
-Trainable parameters: 12,850,698
-Frozen parameters: 14,714,688</span></code></pre></details>
+l1_penalty = sum(param.abs().sum() for param in model.parameters())             # L1
+loss = criterion(outputs, labels) + lambda_l1 * l1_penalty</code></pre></details>
   <div class="quiz" data-quiz="q4"></div>
-</section>
-
-<!-- 8 TRAIN -->
-<section class="sec" id="train" aria-labelledby="h-train" data-nav="Train the head">
-  <div class="sec-head"><span class="num">08</span><h2 class="t" id="h-train">Train and validate the classifier head</h2></div>
-  <p>Train the new head, use <b>validation</b> performance to monitor progress and choose the best checkpoint, and leave the test set untouched until the final evaluation. If the target dataset is small but similar to ImageNet, we expect faster convergence and better validation performance than scratch training. That is a <i>hypothesis to test</i>, not a guaranteed result.</p>
-  <div class="viz" id="run-tr"></div>
-  <div class="tw"><table><thead><tr><th>Epoch</th><th>Train loss</th><th>Train acc</th><th>Val loss</th><th>Val acc</th></tr></thead><tbody id="tr-tab"></tbody></table></div>
-  <p>Validation accuracy was about 81% after epoch 1 and about 90% by epoch 5; your numbers will differ slightly. The best checkpoint is chosen by lowest validation loss, which in this run is epoch 5.</p>
-
-  <h3>Evidence checkpoint</h3>
-  <div class="viz" id="ev-viz">
-    <p class="vt">Visualizer · Reading the curves</p>
-    <div class="controls"><div class="seg" id="ev-seg" role="group" aria-label="Pattern"></div></div>
-    <div class="readout" id="ev-read" aria-live="polite"></div>
+  <h3>Dropout, batch normalization, early stopping, learning-rate scheduling</h3>
+  <div class="viz" id="tq-viz">
+    <p class="vt">Explorer · Four other tools</p>
+    <div class="controls"><div class="seg" id="tq-seg" role="group" aria-label="Technique"></div></div>
+    <div class="readout" id="tq-read" aria-live="polite"></div>
   </div>
-  <p>Do not assume one run proves transfer learning is better. A fair comparison keeps the split, preprocessing where appropriate, evaluation metric, and training budget explicit.</p>
-  <details class="code"><summary>Loaders and training loop</summary>
-<pre><code>train_ds = datasets.ImageFolder(os.path.join(DATA_DIR, "train"), transform=preprocess)
-val_ds = datasets.ImageFolder(os.path.join(DATA_DIR, "validation"), transform=preprocess)
-test_ds = datasets.ImageFolder(os.path.join(DATA_DIR, "test"), transform=preprocess)
-assert train_ds.class_to_idx == val_ds.class_to_idx == test_ds.class_to_idx
-
-def fit_model(model, train_loader, val_loader, epochs=5, lr=1e-3):
-    criterion = nn.CrossEntropyLoss()
-    optimizer = optim.Adam((p for p in model.parameters() if p.requires_grad), lr=lr)
-    best_val_loss = float("inf"); best_state = None
-    for epoch in range(epochs):
-        train_loss, train_acc = run_epoch(model, train_loader, criterion, optimizer)
-        val_loss, val_acc = run_epoch(model, val_loader, criterion)
-        if val_loss &lt; best_val_loss:
-            best_val_loss = val_loss
-            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-    if best_state is not None:
-        model.load_state_dict(best_state)</code></pre></details>
-</section>
-
-<!-- 9 TEST -->
-<section class="sec" id="test" aria-labelledby="h-test" data-nav="Test once">
-  <div class="sec-head"><span class="num">09</span><h2 class="t" id="h-test">Final evaluation: use the test set once</h2></div>
-  <p>Accuracy is the proportion of correctly classified examples. <b>Rule:</b> use validation data for choices; use test data for the final estimate. For a 10-class task, also compare with the validation results and inspect class-wise mistakes when possible.</p>
-  <div class="row"><div class="col"><div class="readout"><b>Final test loss:</b> 0.0661</div></div><div class="col"><div class="readout"><b>Final test accuracy:</b> 97.67%</div></div></div>
-  <div class="viz" id="test-viz">
-    <p class="vt">Visualizer · What one image is worth</p>
-    <p class="vd">The test set has 43 images. Click an image to toggle it between correct and wrong, and watch the score move. Start: one wrong.</p>
-    <div class="g" id="ts-g" style="--cols:11;max-width:520px;gap:4px"></div>
-    <div class="readout" id="ts-read" aria-live="polite"></div>
+  <h3>Dropout, hands on</h3>
+  <p>During training, dropout randomly disables a fraction of activations; at inference it is off and the framework scales activations appropriately. The sketch below uses 16 illustrative units.</p>
+  <div class="viz" id="dr-viz">
+    <p class="vt">Visualizer · Dropout in training vs. inference</p>
+    <div class="controls"><div class="seg" id="dr-mode" role="group" aria-label="Mode"></div><label for="dr-p">Rate p</label><input type="range" id="dr-p" min="0" max="90" step="10" value="30" style="max-width:180px"><b class="mono" id="dr-pv"></b><button type="button" class="chip" id="dr-re">Resample</button></div>
+    <div class="mx" id="dr-g" style="--cols:8;--mw:340px"></div>
+    <div class="readout" id="dr-read" aria-live="polite"></div>
   </div>
-  <p>One image changes the score by about 2.3 points, and 97.67% means 42 of 43 correct. Treat the number as a rough estimate. It can be higher than the validation accuracy (about 90%) simply because the test set is small and a different sample.</p>
-  <details class="code"><summary>Code</summary>
-<pre><code>criterion = nn.CrossEntropyLoss()
-test_loss, test_acc = run_epoch(model, test_loader, criterion)
-print(f"Final test loss: {test_loss:.4f}")
-print(f"Final test accuracy: {test_acc*100:.2f}%")</code></pre></details>
-</section>
-
-<!-- 10 FINETUNE -->
-<section class="sec" id="ft" aria-labelledby="h-ft" data-nav="Fine-tuning">
-  <div class="sec-head"><span class="num">10</span><h2 class="t" id="h-ft">Fine-tuning: when the head is not enough</h2></div>
-  <p>If the frozen feature extractor plateaus, some pretrained features may need to adapt to the target domain. Fine-tuning is the next experiment.</p>
-  <h3>Safe fine-tuning recipe</h3>
-  <ol class="step6">
-    <li>Unfreeze only the last convolutional block initially.</li>
-    <li>Use a smaller learning rate for pretrained weights than for a newly initialized head.</li>
-    <li>Monitor validation loss and accuracy.</li>
-    <li>Keep the best validation checkpoint.</li>
-    <li>Stop if validation performance deteriorates.</li>
-  </ol>
-  <div class="viz" id="lr-viz">
-    <p class="vt">Visualizer · Two learning rates in one optimizer</p>
-    <div class="bars" id="lr-bars"></div>
-    <div class="readout">Trainable parameters after unfreezing the last block (<code>model.features[24:]</code>): <b>19,930,122</b> = 12,850,698 (head) + 7,079,424 (last conv block).</div>
-    <p class="cap">Smaller steps for pretrained weights, because they already encode useful features and large updates can damage them.</p>
+  <h3>Early stopping replayed on a real curve</h3>
+  <p>The regularized CNN (L2 = 1e-4, dropout 0.3, batch norm, GAP head, 28,522 parameters) trained for up to 8 epochs with <code>patience=3</code> and a ReduceLROnPlateau scheduler (factor 0.5, patience 1). Its validation loss was noisy: it rose at epoch 3 and again at epoch 8. Replay the stopping rule on those logged values (derived; a real earlier stop would simply have trained fewer epochs):</p>
+  <div class="viz" id="es-viz">
+    <p class="vt">Visualizer · Early stopping on the logged validation loss</p>
+    <div class="controls"><label for="es-p">Patience</label><input type="range" id="es-p" min="1" max="4" value="3" style="max-width:160px"><b class="mono" id="es-pv"></b></div>
+    <div id="es-chart"></div>
+    <div class="readout" id="es-read" aria-live="polite"></div>
   </div>
-  <div class="viz" id="run-ft"></div>
-  <p>Over three epochs validation accuracy moved 0.916 → 0.923 → 0.910 while training accuracy stayed at about 1.0. This was an optional run; compare against the frozen baseline and keep the best validation checkpoint.</p>
-  <details class="code"><summary>Code</summary>
-<pre><code>for param in model.features.parameters():
-    param.requires_grad = False
-for param in model.features[24:].parameters():   # last VGG16 block
-    param.requires_grad = True
-for param in model.classifier.parameters():
-    param.requires_grad = True
+  <p class="cap">The learning rate printed at the end was 0.001: with patience 1, the scheduler never saw two consecutive non-improving epochs, so it did not reduce the rate in this run.</p>
+  <details class="code"><summary>Code and output: the regularized CNN and its training</summary>
+<pre><code>class RegularizedCNN(nn.Module):
+    ...  # Conv → (BatchNorm) → ReLU → MaxPool, twice; GAP; Linear(64,128) → ReLU → Dropout → Linear(128,10)
 
-optimizer_finetune = optim.Adam([
-    {"params": model.features[24:].parameters(), "lr": 1e-5},
-    {"params": model.classifier.parameters(), "lr": 1e-4},
-])</code></pre></details>
+regularized_cnn = RegularizedCNN(dropout_rate=0.3, use_batch_norm=True, use_gap=True)
+optimizer = Adam(lr=1e-3, weight_decay=1e-4)
+scheduler = ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=1, min_lr=1e-5)
+train_model(..., epochs=8, scheduler=scheduler, patience=3)
+<span class="out">Parameters: 28522
+L1 coefficient: 0.0 | L2 weight_decay: 0.0001
+Epoch 7/8 | Train Loss: 0.4359 Acc: 0.8474 | Val Loss: 0.3918 Acc: 0.8588
+Epoch 8/8 | Train Loss: 0.4143 Acc: 0.8541 | Val Loss: 0.4885 Acc: 0.8173
+Final learning rate: 0.001</span></code></pre></details>
   <div class="quiz" data-quiz="q5"></div>
+  <div class="quiz" data-quiz="q6"></div>
 </section>
 
-<!-- 11 TROUBLE -->
-<section class="sec" id="trouble" aria-labelledby="h-tb" data-nav="Troubleshooting">
-  <div class="sec-head"><span class="num">11</span><h2 class="t" id="h-tb">Troubleshooting transfer learning</h2></div>
-  <div class="viz" id="tb-viz">
-    <p class="vt">Visualizer · Symptom → checks</p>
-    <div class="controls" id="tb-seg" role="group" aria-label="Symptom"></div>
-    <div class="readout" id="tb-read" aria-live="polite"></div>
+<!-- 5 -->
+<section class="sec" id="aug" aria-labelledby="h-a" data-nav="Augmentation">
+  <div class="sec-head"><span class="num">05</span><h2 class="t" id="h-a">Data augmentation</h2></div>
+  <p>Augmentation creates varied training examples from existing images with label-preserving transformations, so the model sees more variation and is encouraged to learn features that survive those changes. It does not create new independent source images, and the transformation must keep the label true: a vertical flip may make clothing images unrealistic, so pick transformations that make sense for the task.</p>
+  <div class="tw"><table><thead><tr><th>Technique</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>Cropping</td><td>Selects a region, often resized back to the model input size</td></tr>
+    <tr><td>Rotation</td><td>Rotates within a chosen angle range</td></tr>
+    <tr><td>Flipping</td><td>Mirrors horizontally, where appropriate</td></tr>
+    <tr><td>Translation</td><td>Shifts content horizontally or vertically</td></tr>
+    <tr><td>Brightness</td><td>Changes overall intensity</td></tr>
+    <tr><td>Contrast</td><td>Changes the difference between lighter and darker regions</td></tr>
+  </tbody></table></div>
+  <div class="viz" id="ag-viz">
+    <p class="vt">Visualizer · Try the augmentations</p>
+    <p class="vd">A synthetic 28 × 28 shirt-like silhouette (not a Fashion-MNIST image, with a stripe on one side so flips are visible). The notebook’s function crops 24 × 24 from (2, 2) and resizes to 28, flips with probability 0.5, rotates by ±12°, then scales brightness and contrast by 0.8–1.2. Translation is listed in the agenda but is not part of that function.</p>
+    <div class="two">
+      <div>
+        <div class="controls"><label><input type="checkbox" id="ag-crop"> Crop + resize</label><label><input type="checkbox" id="ag-flip"> Horizontal flip</label></div>
+        <div class="controls"><label for="ag-r">Rotation</label><input type="range" id="ag-r" min="-12" max="12" value="0" style="max-width:200px"><b class="mono" id="ag-rv"></b></div>
+        <div class="controls"><label for="ag-b">Brightness</label><input type="range" id="ag-b" min="80" max="120" value="100" style="max-width:200px"><b class="mono" id="ag-bv"></b></div>
+        <div class="controls"><label for="ag-c">Contrast</label><input type="range" id="ag-c" min="80" max="120" value="100" style="max-width:200px"><b class="mono" id="ag-cv"></b></div>
+        <div class="controls"><label for="ag-x">Shift x</label><input type="range" id="ag-x" min="-4" max="4" value="0" style="max-width:90px"><b class="mono" id="ag-xv"></b><label for="ag-y">y</label><input type="range" id="ag-y" min="-4" max="4" value="0" style="max-width:90px"><b class="mono" id="ag-yv"></b></div>
+        <div class="controls"><button type="button" class="chip" id="ag-rand">Random, like the notebook</button><button type="button" class="chip" id="ag-reset">Reset</button></div>
+      </div>
+      <div class="two"><div><p class="cap">Original</p><canvas id="ag-o" width="28" height="28" role="img" aria-label="Original synthetic shirt silhouette" style="width:150px;height:150px;image-rendering:pixelated;border:2px solid var(--line);border-radius:6px"></canvas></div><div><p class="cap">Augmented</p><canvas id="ag-a" width="28" height="28" role="img" aria-label="Augmented version of the silhouette" style="width:150px;height:150px;image-rendering:pixelated;border:2px solid var(--line);border-radius:6px"></canvas></div></div>
+    </div>
+    <div class="readout" id="ag-read" aria-live="polite"></div>
   </div>
-  <h3>Common implementation mistakes</h3>
-  <ul>
-    <li>Forgetting to replace the final classifier.</li>
-    <li>Forgetting to freeze parameters in feature-extraction mode.</li>
-    <li>Passing frozen parameters to the optimizer unnecessarily.</li>
-    <li>Using ImageNet weights with the wrong normalization.</li>
-    <li>Selecting hyperparameters based on test performance.</li>
-    <li>Assuming frozen weights mean the model needs no training; the new head still must learn.</li>
-  </ul>
-</section>
-
-<!-- 12 AI ACTIVITY -->
-<section class="sec" id="ask" aria-labelledby="h-ask" data-nav="Ask, challenge, verify">
-  <div class="sec-head"><span class="num">12</span><h2 class="t" id="h-ask">Ask, challenge, verify</h2></div>
-  <p><b>Scenario:</b> a team has 700 labeled landmark images across 10 classes. Their VGG16 model reports:</p>
-  <div class="viz" id="sc-viz">
-    <p class="vt">Visualizer · Train vs. validation accuracy</p>
-    <div class="bars" id="sc-bars"></div>
+  <h3>Training only</h3>
+  <p>The dataset wrapper applies augmentation to training images and never to validation or test images, so the evaluation sets stay a fair, fixed yardstick.</p>
+  <div class="viz" id="tp-viz">
+    <p class="vt">Stepper · Which data gets augmented?</p>
+    <div class="controls"><div class="seg" id="tp-seg" role="group" aria-label="Data split"></div></div>
+    <div class="pipe" id="tp-pipe"></div>
+    <div class="readout" id="tp-read" aria-live="polite"></div>
   </div>
-  <p>Write your own diagnosis first. Then, if you ask an AI assistant for three plausible reasons why fine-tuning all VGG16 layers raised training accuracy but lowered validation accuracy (with one experiment for each), do not accept the answer automatically: mark each suggestion <b>supported</b>, <b>plausible but unverified</b>, or <b>unsupported</b>.</p>
-  <details class="dq"><summary>Reveal the expected direction</summary>
-    <p>Overfitting is a leading hypothesis, but the curve alone does not prove the cause. Good controlled experiments: partial fine-tuning, lower learning rates, stronger training augmentation, and inspecting the split for duplicates.</p></details>
-  <h3>Verification checklist</h3>
+  <div class="callout warm"><b class="lab">Check each transformation against the label</b><p>Augmentation should reflect plausible variation in the data. It should not change the true class or create unrealistic examples. Review each transformation against the clothing label, and reject ones that distort or remove the garment.</p></div>
+  <div class="quiz" data-quiz="q7"></div>
+  <details class="code"><summary>Code and output: augmentation function and loader</summary>
+<pre><code>def augment_image(image):                      # image: (1,28,28) in [0,1]
+    image = TF.crop(image, top=2, left=2, height=24, width=24)
+    image = TF.resize(image, [28,28])
+    if random.random() &lt; 0.5: image = TF.hflip(image)
+    image = TF.rotate(image, random.uniform(-12,12), fill=0)
+    image = TF.adjust_brightness(image, random.uniform(0.8,1.2))
+    image = TF.adjust_contrast(image, random.uniform(0.8,1.2))
+    return image.clamp(0,1)
+
+augmented_train_loader = DataLoader(AugmentedTensorDataset(x_train, y_train, augment_image),
+                                    batch_size=128, shuffle=True)
+<span class="out">Augmented training batches: 422</span></code></pre></details>
+  <p class="cap">The original-vs-augmented sample grid in the notebook is an image and is not reproduced here.</p>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="cmp" aria-labelledby="h-c" data-nav="Comparison">
+  <div class="sec-head"><span class="num">06</span><h2 class="t" id="h-c">Evaluation and comparison</h2></div>
+  <p>Three configurations are compared: the baseline CNN, a CNN with L2, dropout, batch norm, early stopping and scheduling, and the same CNN trained with augmentation. The aim is not to assume the newest model wins. Use validation results to choose a configuration; evaluate the chosen model once on the held-out test set, and read small differences cautiously.</p>
+  <div class="viz" id="cv-viz">
+    <p class="vt">Chart · Training vs. validation curves</p>
+    <p class="vd">Baseline shown as eight consecutive epochs; the other two ran eight epochs each.</p>
+    <div class="controls"><div class="seg" id="cv-m" role="group" aria-label="Model"></div><div class="seg" id="cv-k" role="group" aria-label="Metric"></div></div>
+    <div id="cv-chart"></div>
+    <div class="readout" id="cv-read" aria-live="polite"></div>
+  </div>
+  <div class="viz" id="rs-viz">
+    <p class="vt">Chart · Final results</p>
+    <div class="controls"><div class="seg" id="rs-seg" role="group" aria-label="Metric"></div></div>
+    <div class="bars" id="rs-bars"></div>
+    <div class="tw"><table><thead><tr><th>Model</th><th>Parameters</th><th>Val acc</th><th>Test acc</th><th>Val loss</th><th>Test loss</th></tr></thead><tbody>
+      <tr><td>Baseline CNN</td><td class="mono">421,642</td><td class="mono">0.916167</td><td class="mono">0.9135</td><td class="mono">0.232008</td><td class="mono">0.239412</td></tr>
+      <tr><td>Regularized CNN</td><td class="mono">28,522</td><td class="mono">0.858833</td><td class="mono">0.8549</td><td class="mono">0.391824</td><td class="mono">0.415157</td></tr>
+      <tr><td>Augmented + regularized</td><td class="mono">28,522</td><td class="mono">0.698333</td><td class="mono">0.7025</td><td class="mono">0.784184</td><td class="mono">0.801178</td></tr>
+    </tbody></table></div>
+    <div class="readout" id="rs-read" aria-live="polite"></div>
+  </div>
+  <div class="callout warm"><b class="lab">Reading this result</b><p>In this run the baseline scored highest. Several things changed at once between the baseline and the regularized model (GAP head, batch norm, dropout, L2, scheduler, early stopping), so these numbers cannot say which technique cost accuracy. That is why a controlled experiment changes one factor at a time. The augmented model’s validation loss was still falling at epoch 8 (1.1190 → 0.7842), so that run had not settled. Results also vary with runtime and random seed.</p></div>
+  <p>One detail explains a table row: <code>train_model</code> restores the best-validation-loss weights at the end. The regularized model’s last epoch had validation accuracy 0.8173, but its best epoch (7) had 0.8588, which is the value in the table.</p>
+  <div class="quiz" data-quiz="q8"></div>
+  <details class="code"><summary>Output: augmented training log</summary>
+<pre><code><span class="out">Epoch 1/8 | Train Loss: 1.1554 Acc: 0.5861 | Val Loss: 1.1190 Acc: 0.5805
+Epoch 4/8 | Train Loss: 0.6770 Acc: 0.7506 | Val Loss: 1.1194 Acc: 0.5973
+Epoch 8/8 | Train Loss: 0.5806 Acc: 0.7859 | Val Loss: 0.7842 Acc: 0.6983</span></code></pre></details>
+  <p class="cap">The training-curve plots in the notebook are images; the chart above is redrawn from the printed logs.</p>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="recap" aria-labelledby="h-rc" data-nav="Recap">
+  <div class="sec-head"><span class="num">07</span><h2 class="t" id="h-rc">Recap and what comes next</h2></div>
   <ul>
-    <li>Does the explanation fit the train/validation pattern?</li>
-    <li>Does the proposed experiment change one major factor at a time?</li>
-    <li>Does it preserve the held-out test set?</li>
-    <li>Does it consider data leakage, learning rate, and number of trainable layers?</li>
-    <li>Is the AI claiming certainty from evidence that cannot prove the cause?</li>
+    <li>Evaluate the baseline with accuracy and a confusion matrix, keeping test data for the end.</li>
+    <li>Identify overfitting from the training and validation behaviour.</li>
+    <li>Flatten can create a large dense head; Global Average Pooling cuts the classifier’s inputs.</li>
+    <li>L1/L2, dropout, batch norm, early stopping and learning-rate scheduling each act differently.</li>
+    <li>Augmentation uses label-preserving transforms on training images only.</li>
+    <li>Compare configurations with validation and test metrics, and change one factor at a time.</li>
   </ul>
-</section>
-
-<!-- 13 CASE -->
-<section class="sec" id="case" aria-labelledby="h-case" data-nav="Case study">
-  <div class="sec-head"><span class="num">13</span><h2 class="t" id="h-case">Interview case study: only 500 images</h2></div>
-  <p><b>Case:</b> a company has 500 labeled medical or industrial images and wants a custom classifier. A large CNN trained from scratch performs poorly. How would you approach it? Draft your plan, then open the strong answer.</p>
-  <details class="dq"><summary>Strong answer structure</summary>
-    <ol class="step6">
-      <li>Verify labels, class balance, and train/validation/test separation.</li>
-      <li>Start with a pretrained model from a reasonably relevant domain.</li>
-      <li>Replace the classifier head with the target number of classes.</li>
-      <li>Freeze the backbone and train the head as a baseline.</li>
-      <li>Evaluate on validation data and inspect mistakes.</li>
-      <li>Fine-tune selected layers with a small learning rate if needed.</li>
-      <li>Report the final result on an untouched test set.</li>
-    </ol></details>
-  <details class="dq"><summary>Follow-up: when might transfer learning help less?</summary>
-    <ul><li>When the source and target domains differ greatly.</li><li>When the pretrained model's input format is incompatible.</li><li>When labels or data splits are poor.</li><li>When the target task requires features not represented well by the source model.</li></ul></details>
-</section>
-
-<!-- 14 RECAP -->
-<section class="sec" id="recap" aria-labelledby="h-recap" data-nav="Recap">
-  <div class="sec-head"><span class="num">14</span><h2 class="t" id="h-recap">Rapid-fire revision</h2></div>
-  <p>Answer in your own words, then flip each card.</p>
+  <div class="callout warm"><b class="lab">Next · Standing on giants’ shoulders</b><p>The next step moves from this small clothing CNN to landmark classification: AlexNet and VGG, why deeper networks succeeded, training VGG16 from scratch, and then transfer learning with pretrained VGG16 weights. Carry-forward question: if training a large network from scratch needs more data than we have, can we reuse visual features learned from a much larger dataset?</p></div>
+  <p>Flip each card after answering in your own words.</p>
   <div class="fcs" id="fcs"></div>
 </section>
 
@@ -665,7 +603,7 @@ function lineChart(host,o){
   const all=o.series.flatMap(s=>s.vals);let lo=o.ymin??Math.min(...all),hi=o.ymax??Math.max(...all);if(o.ymin==null||o.ymax==null){const p=(hi-lo)*.08||.1;if(o.ymin==null)lo-=p;if(o.ymax==null)hi+=p;}
   const x=i=>m.l+(n===1?0:i*(W-m.l-m.r)/(n-1)),y=v=>m.t+(hi-v)*(H-m.t-m.b)/(hi-lo||1);
   let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${o.aria||'Line chart'}. Use left and right arrow keys to read values.">`;
-  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="#D5C7A3" stroke-width="1"/><text x="${m.l-8}" y="${yy+4}" font-size="11" text-anchor="end">${(+v.toFixed(2)).toString()}</text>`;}
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="#D5C7A3" stroke-width="1"/><text x="${m.l-8}" y="${yy+4}" font-size="11" text-anchor="end">${(+v.toFixed(dec)).toString()}</text>`;}
   const step=Math.ceil(n/12);o.xs.forEach((l,i)=>{if(i%step===0||i===n-1)s+=`<text x="${x(i)}" y="${H-m.b+16}" font-size="11" text-anchor="middle">${l}</text>`;});
   s+=`<text x="${(W+m.l)/2}" y="${H-6}" font-size="12" text-anchor="middle">${o.xTitle||'Epoch'}</text><text x="14" y="${H/2}" font-size="12" text-anchor="middle" transform="rotate(-90 14 ${H/2})">${o.yTitle||''}</text>`;
   if(o.zero!==false&&lo<0&&hi>0)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#18261F" stroke-width="1.5"/>`;
@@ -685,126 +623,151 @@ function lineChart(host,o){
   svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(idx+1);}if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1);}});
 }
 const C={tr:'#1D5A41',va:'#9A5F33'};
+function barRows(host,rows){rows.forEach(([l,pct,txt,alt])=>host.append(h('div',{class:'br'},h('span',{},l),h('div',{style:'display:flex;align-items:center'},h('div',{class:'tr',style:'flex:1'},h('div',{class:'fl'+(alt?' alt':''),style:`width:${Math.max(pct,.4)}%`})),h('span',{class:'vl'},txt)))));}
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const ep=n=>Array.from({length:n},(_,i)=>String(i+1));
 
-const arr=(a,f)=>a.map(f);
-function barRows(host,rows){rows.forEach(([l,pct,txt,alt])=>host.append(h('div',{class:'br'},h('span',{},l),h('div',{style:'display:flex;align-items:center'},h('div',{class:'tr',style:'flex:1'},h('div',{class:'fl'+(alt?' alt':''),style:`width:${pct}%`})),h('span',{class:'vl'},txt)))));}
+/* DATA (printed logs) */
+const BL={acc:{tr:[.8069,.8815,.8989,.9095,.9150,.9244,.9309,.9374],va:[.8623,.8917,.8962,.9025,.9018,.9123,.9133,.9162]},loss:{tr:[.5385,.3289,.2802,.2490,.2322,.2078,.1860,.1711],va:[.3780,.3020,.2851,.2670,.2679,.2474,.2375,.2320]}};
+const RG={acc:{tr:[.6256,.7655,.7949,.8164,.8296,.8412,.8474,.8541],va:[.7463,.7803,.7432,.8018,.8185,.8283,.8588,.8173]},loss:{tr:[1.0586,.6654,.5713,.5199,.4850,.4516,.4359,.4143],va:[.7119,.5870,.7096,.5197,.4942,.4638,.3918,.4885]}};
+const AG={acc:{tr:[.5861,.7056,.7347,.7506,.7610,.7763,.7839,.7859],va:[.5805,.5250,.6047,.5973,.5825,.6373,.6592,.6983]},loss:{tr:[1.1554,.8072,.7254,.6770,.6486,.6084,.5866,.5806],va:[1.1190,1.2243,1.0869,1.1194,1.1914,.9529,.9313,.7842]}};
+const MD={base:['Baseline CNN',BL],reg:['Regularized CNN',RG],aug:['Augmented + regularized',AG]};
+function curve(host,d,k,extra){lineChart(host,Object.assign({xs:ep(d.tr.length),xTitle:'Epoch',yTitle:k==='acc'?'Accuracy':'Loss',dec:4,series:[{name:'Training',vals:d.tr,color:C.tr},{name:'Validation',vals:d.va,color:C.va,dash:'6 4',shape:'sq'}]},extra||{}));}
 
-/* ---------- 2 swap head ---------- */
+/* 1 */
 (function(){
-  const M={src:{head:'Classifier → 1,000 ImageNet classes',read:'<b>Source model.</b> Trained on ImageNet. The backbone has learned reusable visual patterns; the classifier predicts source-dataset classes.'},tgt:{head:'New classifier → 10 landmarks',read:'<b>Target model.</b> Same pretrained backbone, but the classifier is replaced so it outputs one score per landmark class.'}};
-  let cur='tgt';const pipe=$('#sw-pipe');
-  function draw(){pipe.innerHTML='';pipe.append(h('div',{class:'node io'},cur==='src'?'ImageNet images':'Landmark images'),h('span',{class:'sep'},'→'),h('div',{class:'node',style:'background:var(--sand);border-style:dashed;color:var(--g900)'},'Pretrained backbone (reused)'),h('span',{class:'sep'},'→'),h('div',{class:'node',style:cur==='tgt'?'background:var(--g700);color:#fff':''},M[cur].head));$('#sw-read').innerHTML=M[cur].read;}
-  seg($('#sw-seg'),[['src','Pretrained source model'],['tgt','Adapted target model']],'tgt',v=>{cur=v;draw();});draw();
+  const S={tr:['Training · 54,000 images','Updates the model weights.','#1D5A41'],va:['Validation · 6,000 images','Guides model selection and hyperparameter decisions, such as dropout rate or stopping epoch.','#3A8660'],te:['Test · 10,000 images','Held back for the final evaluation after all decisions are complete.','#9A5F33']};
+  const tot=70000,bar=$('#sp-bar');[['tr',54000],['va',6000],['te',10000]].forEach(([k,n])=>bar.append(h('div',{style:`width:${n/tot*100}%;background:${S[k][2]}`},n>=10000?S[k][0].split(' ·')[0]:'')));
+  const f=k=>$('#sp-read').innerHTML=`<b>${S[k][0]}.</b> ${S[k][1]}`;seg($('#sp-seg'),Object.entries(S).map(([a,b])=>[a,b[0].split(' ·')[0]]),'tr',f);f('tr');
+  function b(k){curve($('#bl-chart'),BL[k],k,{marks:[{i:4,label:'2nd call'}],aria:'Baseline CNN training and validation '+k+' over eight epochs'});}
+  seg($('#bl-seg'),[['acc','Accuracy'],['loss','Loss']],'acc',b);b('acc');
 })();
 
-/* ---------- 3 hierarchy ---------- */
+/* 2 */
 (function(){
-  const S=[['Input pixels','Keep','Raw RGB values of the image.'],['Early layers','Reuse','Edges, colour contrasts, corners. Broadly useful for almost any image task.'],['Middle layers','Reuse (candidate to adapt)','Textures, repeated patterns, parts and shapes.'],['Late features','Reuse or adapt','Combinations of features useful for the <i>source</i> task.'],['Classifier','Replace','Outputs source classes. For landmark classification this is the part most likely to need replacement.']];
-  let cur=1;const p=$('#hi-pipe');
-  S.forEach((s,i)=>{if(i)p.append(h('span',{class:'sep'},'→'));const b=h('button',{type:'button',class:'node','aria-pressed':'false'},s[0]);b.addEventListener('click',()=>{cur=i;u();});p.append(b);});
-  function u(){$$('.node',p).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cur)));$('#hi-read').innerHTML=`<b>${S[cur][0]}</b> — verdict: <b>${S[cur][1]}</b><br>${S[cur][2]}`;}u();
+  const N=12,tl=Array.from({length:N},(_,i)=>1.0*Math.exp(-.28*(i+1))+.03),vl=Array.from({length:N},(_,i)=>.9*Math.exp(-.3*(i+1))+.30+.012*Math.max(0,i+1-5)**2);
+  const best=vl.indexOf(Math.min(...vl))+1;
+  function u(){const k=+$('#of-e').value;$('#of-ev').textContent=k;
+    lineChart($('#of-chart'),{xs:ep(k),dec:2,ymin:0,ymax:1.2,yTitle:'Loss (illustrative)',aria:'Illustrative training loss falling while validation loss eventually rises',series:[{name:'Training loss',vals:tl.slice(0,k),color:C.tr},{name:'Validation loss',vals:vl.slice(0,k),color:C.va,dash:'6 4',shape:'sq'}]});
+    $('#of-read').innerHTML=k<best?'Both curves are still improving: no sign of overfitting yet.':k===best?`Validation loss is at its lowest here (epoch ${best}) while training loss keeps falling.`:`Training loss keeps falling, but validation loss has risen since epoch ${best}: the widening gap that can indicate overfitting.`;}
+  $('#of-e').addEventListener('input',u);u();
 })();
 
-/* ---------- 4 unfreeze slider ---------- */
+/* 3 */
 (function(){
-  const B=[['Conv block 1',38720],['Conv block 2',221440],['Conv block 3',1475328],['Conv block 4',5899776],['Conv block 5',7079424]];
-  const HEAD=12850698,TOT=27565386;
-  const r=$('#unf-r'),box=$('#unf-blocks');
-  function draw(){const k=+r.value;$('#unf-v').textContent=k;box.innerHTML='';
-    B.forEach(([n,p],i)=>{const on=i>=5-k;box.append(h('div',{class:'blk'+(on?'':' fz')},h('b',{},n),fmt(p),h('span',{class:'st'},on?'trainable':'frozen')));});
-    box.append(h('div',{class:'blk hd'},h('b',{},'New head'),fmt(HEAD),h('span',{class:'st'},'trainable')));
-    const tr=HEAD+B.slice(5-k).reduce((a,b)=>a+b[1],0),fz=TOT-tr;
-    const bars=$('#unf-bars');bars.innerHTML='';barRows(bars,[['Trainable',tr/TOT*100,fmt(tr)],['Frozen',fz/TOT*100,fmt(fz),true]]);
-    $('#unf-read').innerHTML=(k===0?'<b>Feature extraction:</b> only the new head trains. ':k===5?'<b>Fine-tuning all layers.</b> ':k===1?'<b>Safe starting point for fine-tuning:</b> the last block (<code>features[24:]</code>) is unfrozen. ':'')+`Trainable ${fmt(tr)} of ${fmt(TOT)} parameters (${(tr/TOT*100).toFixed(1)}%).`;}
-  r.addEventListener('input',draw);draw();
-  console.assert(HEAD+B[4][1]===19930122&&B.reduce((a,b)=>a+b[1],0)===14714688);
+  function g(){const H=+$('#gp-h').value||1,W=+$('#gp-w').value||1,Cc=+$('#gp-c').value||1,D=+$('#gp-d').value||1,F=H*W*Cc,fp=F*D+D,gp=Cc*D+D,b=$('#gp-bars');b.innerHTML='';
+    barRows(b,[['Flatten → dense',100,fmt(fp)],['GAP → dense',gp/fp*100,fmt(gp),true]]);
+    $('#gp-read').innerHTML=`Flatten: ${H} × ${W} × ${Cc} = <b>${fmt(F)}</b> values → ${fmt(F)} × ${D} + ${D} = <b>${fmt(fp)}</b> parameters. GAP: <b>${fmt(Cc)}</b> values → ${fmt(Cc)} × ${D} + ${D} = <b>${fmt(gp)}</b>. Reduction: <b>${(fp/gp).toFixed(2)}×</b>. (Defaults 7 × 7 × 128, 256 units reproduce the notebook: 1,605,888 vs 33,024, 48.63×.)`;}
+  ['h','w','c','d'].forEach(i=>$('#gp-'+i).addEventListener('input',g));g();
+  let cells=Array(16).fill(0);
+  function m(){const gd=$('#gm-g');gd.innerHTML='';cells.forEach((v,i)=>{const b=h('button',{type:'button',class:v?'m':'','aria-pressed':String(!!v),'aria-label':`Cell row ${Math.floor(i/4)}, column ${i%4}`},String(v));b.addEventListener('click',()=>{cells[i]=1-cells[i];m();});gd.append(b);});
+    const n=cells.reduce((a,b)=>a+b,0);$('#gm-read').innerHTML=`${n} of 16 cells active → GAP value = ${n}/16 = <b>${(n/16).toFixed(4)}</b>. Flatten would pass all 16 positions on; GAP passes one number, so where the activity sits is lost.`;}
+  const set=f=>{cells=cells.map((_,i)=>f(Math.floor(i/4),i%4)?1:0);m();};
+  $('#gm-a').addEventListener('click',()=>set((r,c)=>r<2&&c<2));$('#gm-b').addEventListener('click',()=>set((r,c)=>r>=2&&c>=2));$('#gm-c').addEventListener('click',()=>set(()=>0));set((r,c)=>r<2&&c<2);
+  const PM={flat:['Flatten head',[['Conv 1→32',320],['Conv 32→64',18496],['Dense 3,136→128',401536],['Output 128→10',1290]],421642],gap:['GAP head',[['Conv 1→32',320],['Conv 32→64',18496],['Dense 64→128',8320],['Output 128→10',1290]],28426],ext:['Extra conv + GAP',[['Conv 1→32',320],['Conv 32→64',18496],['Conv 64→96',55392],['Dense 96→128',12416],['Output 128→10',1290]],87914]};
+  function p(k){const [n,L,T]=PM[k],b=$('#pl-bars');b.innerHTML='';const mx=401536;barRows(b,L.map(l=>[l[0],l[1]/mx*100,fmt(l[1]),l[0].startsWith('Dense')]));
+    $('#pl-read').innerHTML=`<b>${n}: ${fmt(L.reduce((a,x)=>a+x[1],0))} parameters</b> (notebook prints ${fmt(T)}). Bars share one scale, so the three heads can be compared.`;}
+  seg($('#pl-seg'),Object.entries(PM).map(([a,b])=>[a,b[0]]),'flat',p);p('flat');
 })();
 
-/* ---------- 5 dataset ---------- */
+/* 4 */
 (function(){
-  barRows($('#sp-bars'),[['Train',100,'737 images'],['Validation',155/737*100,'155 images',true],['Test',43/737*100,'43 images']]);
-  const C=['01.Niagara_Falls','02.Golden_Gate_Bridge','03.Kantanagar_Temple','04.Eiffel_Tower','05.Washington_Monument','06.Hanging_Temple','07.Forth_Bridge','08.Gateway_of_India','09.Machu_Picchu','10.Great_Wall_of_China'];
-  const box=$('#sp-cls');C.forEach((c,i)=>{const b=h('button',{type:'button',class:'chip','aria-pressed':'false'},c.slice(3).replace(/_/g,' '));b.addEventListener('click',()=>{$$('button',box).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#sp-read').innerHTML=`<b>${c}</b> → index <b>${i}</b> in train, validation and test.`;});box.append(b);});
-  $('#sp-read').textContent='Select a class to see its index.';
-  const T={ok:'The model predicts index 3. Every split maps 3 → Eiffel Tower, so the prediction is <b>counted correct</b>.',bad:'The model predicts index 3 (Eiffel Tower in training), but this split maps 3 to another landmark, so a sensible prediction is <b>counted wrong</b>. The integer label must refer to the same landmark in every split.'};
-  let m='ok';const d=()=>$('#mp-read').innerHTML=T[m];seg($('#mp-seg'),[['ok','Mappings identical'],['bad','Mappings differ']],'ok',v=>{m=v;d();});d();
-  const L=['The train, validation and test folders exist.','The class-to-index mapping is identical across splits.','There are no duplicate or near-duplicate images across splits.','The validation set is used for model/parameter decisions.','The test set is used only for the final report.'];
-  L.forEach((t,i)=>$('#chk').append(h('label',{class:'chk',for:'ck'+i},h('input',{type:'checkbox',id:'ck'+i}),t)));
+  const W=[.8,-.5,.3,.05,-.02],host=$('#pn-w');
+  W.forEach((v,i)=>host.append(h('label',{for:'pn-w'+i},'w'+(i+1)),h('input',{type:'number',id:'pn-w'+i,step:'0.05',value:String(v)})));
+  function u(){const l=$('#pn-l').value/100,w=W.map((_,i)=>+$('#pn-w'+i).value||0);$('#pn-lv').textContent=l.toFixed(2);
+    const l1=w.reduce((a,x)=>a+Math.abs(x),0),l2=w.reduce((a,x)=>a+x*x,0);
+    $('#pn-bars').innerHTML=`<div class="tw"><table><thead><tr><th>Weight</th><th>L1 term λ|w|</th><th>L2 term λw²</th></tr></thead><tbody>${w.map((x,i)=>`<tr><td class="mono">w${i+1} = ${x}</td><td class="mono">${(l*Math.abs(x)).toFixed(4)}</td><td class="mono">${(l*x*x).toFixed(4)}</td></tr>`).join('')}<tr><td><b>Penalty added to the loss</b></td><td class="mono"><b>${(l*l1).toFixed(4)}</b></td><td class="mono"><b>${(l*l2).toFixed(4)}</b></td></tr></tbody></table></div>`;
+    $('#pn-read').innerHTML=`Σ|w| = ${l1.toFixed(4)}, Σw² = ${l2.toFixed(4)}. For a weight smaller than 1, squaring makes its L2 term smaller than its L1 term; for a weight larger than 1, larger.`;}
+  host.addEventListener('input',u);$('#pn-l').addEventListener('input',u);u();
+  const T={do:['Dropout','Randomly disables a fraction of activations during training, which discourages co-adaptation between neurons. At inference it is off, and activations are scaled appropriately by the framework. Notebook: <code>nn.Dropout(0.3)</code> after the hidden dense layer.'],bn:['Batch normalization','Normalizes activations using mini-batch statistics during training, with learned scale and shift parameters. It can stabilize and speed up optimization and may have a regularizing side effect. It is not a direct substitute for dropout or weight penalties. Notebook: <code>BatchNorm2d</code> after each convolution.'],es:['Early stopping','Monitors a validation metric and stops when it stops improving. Restoring the best weights avoids keeping a later, worse model. Notebook: <code>patience=3</code> on validation loss.'],lr:['Learning-rate scheduling','Changes the optimizer’s learning rate during training, for example reducing it when validation loss plateaus so later updates are smaller. Notebook: <code>ReduceLROnPlateau(factor=0.5, patience=1, min_lr=1e-5)</code>.']};
+  const f=k=>$('#tq-read').innerHTML=`<b>${T[k][0]}.</b> ${T[k][1]}`;seg($('#tq-seg'),Object.entries(T).map(([a,b])=>[a,b[0]]),'do',f);f('do');
+  let mode='train',seed=7;
+  function d(){const p=+$('#dr-p').value/100;$('#dr-pv').textContent=p.toFixed(1);const r=rng(seed),gd=$('#dr-g');gd.innerHTML='';let off=0;
+    for(let i=0;i<16;i++){const drop=mode==='train'&&r()<p;if(drop)off++;gd.append(h('div',{class:drop?'pad':'w','aria-label':`Unit ${i+1}: ${drop?'dropped':'active'}`},drop?'0':'●'));}
+    $('#dr-read').innerHTML=mode==='train'?`Training: <b>${off} of 16</b> units are zeroed on this pass (rate p = ${p.toFixed(1)}); a fresh set is drawn on the next pass.`:'Inference: dropout is disabled, so all 16 units are active; activations are scaled appropriately by the framework.';}
+  seg($('#dr-mode'),[['train','Training'],['inf','Inference']],'train',v=>{mode=v;d();});$('#dr-p').addEventListener('input',d);$('#dr-re').addEventListener('click',()=>{seed++;d();});d();
+  const VL=RG.loss.va,VA=RG.acc.va;
+  function e(){const pt=+$('#es-p').value;$('#es-pv').textContent=pt;let best=Infinity,bi=0,wait=0,stop=-1;
+    for(let i=0;i<VL.length;i++){if(VL[i]<best){best=VL[i];bi=i;wait=0;}else{wait++;if(wait>=pt){stop=i;break;}}}
+    const n=stop<0?VL.length:stop+1;
+    lineChart($('#es-chart'),{xs:ep(n),dec:4,ymin:.3,ymax:.75,yTitle:'Validation loss',aria:'Validation loss of the regularized CNN with the best epoch marked',marks:[{i:bi,label:'best'}],series:[{name:'Validation loss',vals:VL.slice(0,n),color:C.va,shape:'sq'}]});
+    $('#es-read').innerHTML=(stop<0?`Patience ${pt}: never triggers in these 8 epochs. `:`Patience ${pt}: stops at epoch ${stop+1}. `)+`Best epoch: <b>${bi+1}</b> (validation loss ${VL[bi].toFixed(4)}, accuracy ${VA[bi].toFixed(4)}), whose weights are restored.`;}
+  $('#es-p').addEventListener('input',e);e();
 })();
 
-/* ---------- 6 preprocessing ---------- */
+/* 5 */
 (function(){
-  const M=[['R',.485,.229],['G',.456,.224],['B',.406,.225]],val=[255,140,0];
-  const tb=$('#pp-tab');const cells=[];
-  M.forEach(([n,m,s],i)=>{const inp=h('input',{type:'number',min:0,max:255,value:val[i],'aria-label':n+' pixel value'});const sc=h('td',{class:'mono'}),no=h('td',{class:'mono',style:'font-weight:700'});inp.addEventListener('input',()=>draw());cells.push([inp,sc,no,m,s]);tb.append(h('tr',{},h('td',{class:'k'},n),h('td',{},inp),sc,h('td',{class:'mono'},m),h('td',{class:'mono'},s),no));});
-  function draw(){cells.forEach(([inp,sc,no,m,s])=>{const v=Math.max(0,Math.min(255,+inp.value||0))/255;sc.textContent=v.toFixed(3);no.textContent=((v-m)/s).toFixed(3);});}
-  draw();const pre=[['Orange [255,140,0]',[255,140,0]],['Black',[0,0,0]],['White',[255,255,255]],['The channel means ×255',[124,116,104]]];
-  pre.forEach(([l,a])=>{const b=h('button',{type:'button',class:'chip'},l);b.addEventListener('click',()=>{cells.forEach((c,i)=>c[0].value=a[i]);draw();});$('#pp-pre').append(b);});
+  const N=28,base=new Float32Array(N*N);
+  const set=(r0,r1,c0,c1,v)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)base[r*N+c]=v;};
+  set(7,25,9,18,.75);set(7,11,3,24,.75);set(7,8,12,15,0);set(12,14,11,13,.3);set(15,25,10,10,.35);
+  const px=(a,y,x)=>(y<0||y>N-1||x<0||x>N-1)?0:a[Math.round(y)*N+Math.round(x)];
+  function bil(a,y,x){if(y<0||y>N-1||x<0||x>N-1)return 0;const y0=Math.floor(y),x0=Math.floor(x),y1=Math.min(y0+1,N-1),x1=Math.min(x0+1,N-1),fy=y-y0,fx=x-x0;return a[y0*N+x0]*(1-fy)*(1-fx)+a[y0*N+x1]*(1-fy)*fx+a[y1*N+x0]*fy*(1-fx)+a[y1*N+x1]*fy*fx;}
+  function tf(o){let a=base;const mk=f=>{const b=new Float32Array(N*N);for(let r=0;r<N;r++)for(let c=0;c<N;c++)b[r*N+c]=f(r,c);return b;};
+    if(o.crop)a=(s=>mk((r,c)=>bil(s,2+(r+.5)*24/N-.5,2+(c+.5)*24/N-.5)))(a);
+    if(o.flip)a=(s=>mk((r,c)=>s[r*N+(N-1-c)]))(a);
+    if(o.rot){const t=o.rot*Math.PI/180,ct=Math.cos(t),st=Math.sin(t),m=(N-1)/2;a=(s=>mk((r,c)=>bil(s,m+(r-m)*ct-(c-m)*st,m+(r-m)*st+(c-m)*ct)))(a);}
+    if(o.sx||o.sy)a=(s=>mk((r,c)=>px(s,r-o.sy,c-o.sx)))(a);
+    a=a.map(v=>Math.min(1,Math.max(0,v*o.b)));
+    const mean=a.reduce((x,y)=>x+y,0)/a.length;return a.map(v=>Math.min(1,Math.max(0,(v-mean)*o.c+mean)));}
+  function draw(id,a){const cv=$(id),c=cv.getContext('2d'),im=c.createImageData(N,N);for(let i=0;i<N*N;i++){const g=Math.round(a[i]*255);im.data[4*i]=g;im.data[4*i+1]=g;im.data[4*i+2]=g;im.data[4*i+3]=255;}c.putImageData(im,0,0);}
+  draw('#ag-o',base);
+  const rd=()=>({crop:$('#ag-crop').checked,flip:$('#ag-flip').checked,rot:+$('#ag-r').value,b:$('#ag-b').value/100,c:$('#ag-c').value/100,sx:+$('#ag-x').value,sy:+$('#ag-y').value});
+  function u(){const o=rd();$('#ag-rv').textContent=o.rot+'°';$('#ag-bv').textContent='×'+o.b.toFixed(2);$('#ag-cv').textContent='×'+o.c.toFixed(2);$('#ag-xv').textContent=o.sx;$('#ag-yv').textContent=o.sy;draw('#ag-a',tf(o));
+    const L=[];if(o.crop)L.push('cropped 24 × 24 from (2, 2) and resized to 28 × 28');if(o.flip)L.push('flipped horizontally');if(o.rot)L.push(`rotated ${o.rot}°`);if(o.sx||o.sy)L.push(`shifted (${o.sx}, ${o.sy})`);if(o.b!==1)L.push(`brightness ×${o.b.toFixed(2)}`);if(o.c!==1)L.push(`contrast ×${o.c.toFixed(2)}`);
+    $('#ag-read').innerHTML=(L.length?'Applied: '+L.join('; ')+'.':'No transformation applied.')+' The label (a shirt) is unchanged.';}
+  ['ag-crop','ag-flip','ag-r','ag-b','ag-c','ag-x','ag-y'].forEach(i=>$('#'+i).addEventListener('input',u));
+  $('#ag-rand').addEventListener('click',()=>{$('#ag-crop').checked=true;$('#ag-flip').checked=Math.random()<.5;$('#ag-r').value=Math.round(Math.random()*24-12);$('#ag-b').value=Math.round(80+Math.random()*40);$('#ag-c').value=Math.round(80+Math.random()*40);$('#ag-x').value=0;$('#ag-y').value=0;u();});
+  $('#ag-reset').addEventListener('click',()=>{$('#ag-crop').checked=false;$('#ag-flip').checked=false;['ag-r','ag-x','ag-y'].forEach(i=>$('#'+i).value=0);$('#ag-b').value=100;$('#ag-c').value=100;u();});u();
+  const P={train:[['Stored training image','augment_image (random each epoch)','Model'],'Each time an image is fetched, a new random variation is applied, so the model sees more variety from the same source images.'],eval:[['Stored validation / test image','No augmentation','Model'],'Validation and test images are used as they are, so they remain a fair, fixed yardstick.']};
+  function t(k){const p=$('#tp-pipe');p.innerHTML='';P[k][0].forEach((x,i)=>{if(i)p.append(h('span',{class:'sep'},'→'));p.append(h('span',{class:'node','aria-pressed':'true'},x));});$('#tp-read').innerHTML=P[k][1];}
+  seg($('#tp-seg'),[['train','Training batch'],['eval','Validation / test batch']],'train',t);t('train');
 })();
 
-/* ---------- 7 build anatomy ---------- */
+/* 6 */
 (function(){
-  const P=[['Input','224×224 RGB, preprocessed','',0,'io'],['Conv features','Pretrained VGG16 convolutional blocks. <b>Frozen</b> (<code>requires_grad=False</code>).','14,714,688 parameters',14714688,'fz'],['Pool → 25,088','512 × 7 × 7 = 25,088 features for 224×224 inputs.','No parameters',0,'fz'],['Linear 25088→512','New hidden layer. <b>Trainable.</b>','12,845,568 parameters',12845568,'tr'],['ReLU + Dropout(0.3)','New. Non-linearity, then dropout during training.','No parameters',0,'tr'],['Linear 512→10','New output layer: one score per landmark class. <b>Trainable.</b>','5,130 parameters',5130,'tr']];
-  const p=$('#bd-pipe');let cur=5;
-  P.forEach((x,i)=>{if(i)p.append(h('span',{class:'sep'},'→'));const b=h('button',{type:'button',class:'node'+(x[4]==='io'?' io':''),'aria-pressed':'false',style:x[4]==='fz'?'border-style:dashed':''},x[0]);if(x[4]!=='io')b.addEventListener('click',()=>{cur=i;u();});p.append(b);});
-  function u(){$$('.node',p).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cur)));$('#bd-read').innerHTML=`<b>${P[cur][0]}</b> — ${P[cur][1]}<br>${P[cur][2]}`;}u();
-  barRows($('#bd-bars'),[['Total',100,'27,565,386'],['Frozen',14714688/27565386*100,'14,714,688',true],['Trainable',12850698/27565386*100,'12,850,698']]);
+  let mk='base',kk='acc';
+  function u(){const d=MD[mk][1][kk];curve($('#cv-chart'),d,kk,{aria:MD[mk][0]+' training and validation '+kk+' per epoch'});
+    const n=d.tr.length-1,g=kk==='acc'?d.tr[n]-d.va[n]:d.va[n]-d.tr[n];
+    $('#cv-read').innerHTML=`<b>${MD[mk][0]}, epoch ${n+1}:</b> training ${d.tr[n].toFixed(4)}, validation ${d.va[n].toFixed(4)} (${kk==='acc'?'train − val':'val − train'} = ${g.toFixed(4)}, derived).`;}
+  seg($('#cv-m'),Object.entries(MD).map(([a,b])=>[a,b[0]]),'base',v=>{mk=v;u();});seg($('#cv-k'),[['acc','Accuracy'],['loss','Loss']],'acc',v=>{kk=v;u();});u();
+  const R=[['Baseline CNN',421642,.916167,.9135,.232008,.239412],['Regularized CNN',28522,.858833,.8549,.391824,.415157],['Augmented + regularized',28522,.698333,.7025,.784184,.801178]];
+  const M={ta:['Test accuracy',3,1],va:['Validation accuracy',2,1],tl:['Test loss',5,0],vl:['Validation loss',4,0],pa:['Parameters',1,0]};
+  function r(k){const [n,i,acc]=M[k],b=$('#rs-bars');b.innerHTML='';const mx=Math.max(...R.map(x=>x[i]));
+    barRows(b,R.map((x,j)=>[x[0],acc?x[i]*100:x[i]/mx*100,k==='pa'?fmt(x[i]):(+x[i].toFixed(4)).toString(),j>0]));
+    $('#rs-read').innerHTML=k==='ta'?'Errors out of 10,000 test images (derived): baseline 865, regularized 1,451, augmented 2,975.':k==='pa'?'The regularized and augmented models share the same architecture, so the same 28,522 parameters (about 7% of the baseline, derived).':acc?'Higher is better.':'Lower is better; bars are scaled to the largest value.';}
+  seg($('#rs-seg'),Object.entries(M).map(([a,b])=>[a,b[0]]),'ta',r);r('ta');
 })();
 
-/* ---------- 8 training charts ---------- */
-const TR={tl:[1.1569,.1311,.0445,.0065,.0033],ta:[.720,.974,.986,.997,1.0],vl:[.9511,.4513,.3945,.3745,.3728],va:[.806,.884,.897,.916,.897]};
-function metricViz(host,title,R,xs,loss){
-  const ctl=h('div',{class:'controls'}),sg=h('div',{class:'seg',role:'group','aria-label':'Metric'}),ch=h('div');ctl.append(sg);
-  host.append(h('p',{class:'vt'},'Visualizer · '+title),h('p',{class:'vd'},'Recorded results. Hover the chart or use ← → keys for exact values.'),ctl,ch);
-  let mode=loss?'loss':'acc';
-  function draw(){if(mode==='gap')lineChart(ch,{xs,dec:3,yTitle:'Train acc − val acc',series:[{name:'gap',vals:R.ta.map((v,i)=>v-R.va[i]),color:C.tr}]});
-    else{const t=mode==='loss'?R.tl:R.ta,v=mode==='loss'?R.vl:R.va;lineChart(ch,{xs,dec:mode==='loss'?4:3,yTitle:mode==='loss'?'Loss':'Accuracy',series:[{name:'train',vals:t,color:C.tr,shape:'circle'},{name:'validation',vals:v,color:C.va,dash:'7 4',shape:'sq'}]});}}
-  seg(sg,(loss?[['loss','Loss']]:[]).concat([['acc','Accuracy'],['gap','Gap (train − val acc)']]),mode,v=>{mode=v;draw();});draw();
-}
-metricViz($('#run-tr'),'Training the new head (5 epochs)',TR,[1,2,3,4,5],true);
-TR.va.forEach((_,i)=>$('#tr-tab').append(h('tr',{},h('td',{},i+1),h('td',{class:'mono'},TR.tl[i].toFixed(4)),h('td',{class:'mono'},TR.ta[i].toFixed(3)),h('td',{class:'mono'},TR.vl[i].toFixed(4)),h('td',{class:'mono'},TR.va[i].toFixed(3)))));
-metricViz($('#run-ft'),'Fine-tuning the last block (3 epochs)',{ta:[1,1,.999],va:[.916,.923,.910]},[1,2,3],false);
-(function(){const E={a:['Both improve','The head is learning useful target distinctions.'],b:['Training improves, validation stalls or worsens','Overfitting may be occurring.'],c:['Both remain poor','Inspect labels, preprocessing, learning rate, and whether the target domain is very different.']};
-  let m='a';const d=()=>$('#ev-read').innerHTML=`<b>${E[m][0]}:</b> ${E[m][1]}`+(m==='a'?'<br><i>In the recorded run:</i> validation accuracy rose from 0.806 to 0.897 over five epochs.':'');
-  seg($('#ev-seg'),[['a','Both improve'],['b','Train ↑, validation flat/↓'],['c','Both poor']],'a',v=>{m=v;d();});d();})();
-
-/* ---------- 9 test grid ---------- */
-(function(){
-  const bad=new Set([0]);const g=$('#ts-g');
-  function draw(){g.innerHTML='';for(let i=0;i<43;i++){const b=h('button',{type:'button',class:'dot c'+(bad.has(i)?' bad':''),'aria-pressed':String(bad.has(i)),'aria-label':`Test image ${i+1}: ${bad.has(i)?'wrong':'correct'}`},bad.has(i)?'✗':'✓');b.className='dot'+(bad.has(i)?' bad':'');b.addEventListener('click',()=>{bad.has(i)?bad.delete(i):bad.add(i);draw();});g.append(b);}
-    const c=43-bad.size;$('#ts-read').innerHTML=`<b>${c} of 43</b> correct → accuracy <b>${(c/43*100).toFixed(2)}%</b>. One image ≈ ${(100/43).toFixed(1)} percentage points.`;}
-  draw();
-})();
-
-/* ---------- 10 lr bars ---------- */
-barRows($('#lr-bars'),[['Pretrained block (features[24:])',10,'lr 1e-5',true],['New classifier head',100,'lr 1e-4']]);
-
-/* ---------- 11 troubleshooting ---------- */
-(function(){
-  const S=[['Accuracy near chance','Check label mapping, final output size, preprocessing, and whether the model is actually pretrained.'],['Training accuracy high, validation poor','Small dataset, leakage/duplicates, too many trainable layers, excessive fine-tuning.'],['Both train and validation poor','Underfitting, frozen features unsuitable for target domain, learning-rate/head design issues.'],['Loss becomes NaN','Learning rate too high, invalid inputs, numerical instability.'],['CUDA out-of-memory','Reduce batch size, use smaller input batches, clear unused tensors.'],['Validation results inconsistent','Check model.eval(), fixed split, random seeds, and data leakage.']];
-  const box=$('#tb-seg');S.forEach(([s,c])=>{const b=h('button',{type:'button',class:'chip','aria-pressed':'false'},s);b.addEventListener('click',()=>{$$('button',box).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#tb-read').innerHTML=`<b>${s}</b><br>Plausible checks: ${c}`;});box.append(b);});
-  $('#tb-read').textContent='Select a symptom to see plausible checks.';
-})();
-
-/* ---------- 12 scenario ---------- */
-barRows($('#sc-bars'),[['Feature extraction · train',86,'86%'],['Feature extraction · val',79,'79%',true],['Fine-tune all · train',98,'98%'],['Fine-tune all · val',71,'71%',true]]);
-
-/* ---------- quizzes ---------- */
+/* quizzes */
 const QZ={
- q0:{q:'Which approach would you choose for ~70 images per class and 10 landmark classes?',o:['Train a deep CNN from scratch; a small dataset is enough for millions of parameters.','Start with a CNN pretrained on a large image dataset, replace its classifier, and adapt it.','Use the test set as extra training data.'],a:1,e:'A pretrained model provides reusable visual features. The test set must remain held out for final evaluation.'},
- q1:{q:'For landmark classification, which part is most likely to need replacement?',o:['The early edge detectors.','The final classifier that outputs source classes.','Every convolution filter must always be discarded.'],a:1,e:'The classifier outputs source-dataset classes, so it is the part that must change.'},
- q2:{q:'You have only 500 labeled images and a pretrained CNN from a reasonably similar domain. What is the best starting point?',o:['Freeze the backbone and train a new classifier first.','Randomly reinitialize every layer.','Unfreeze every layer and use a very large learning rate.','Select the best model using test accuracy after every epoch.'],a:0,e:'Feature extraction is a sensible baseline for limited data. If it underfits or the domain differs a lot, test fine-tuning selected layers. Model selection uses validation data, not the test set.'},
- q3:{q:'Why do we normalize images with the ImageNet mean and standard deviation before feeding them to a pretrained VGG16?',o:['To make every image contain the same landmark.','To match the input scale/distribution expected by the pretrained weights.','To increase the number of training images.','To freeze the convolutional layers.'],a:1,e:'The pretrained weights were learned with a defined preprocessing pipeline. Normalization keeps target inputs consistent with it; it adds no data and freezes nothing.'},
- q4:{q:'After freezing the backbone and replacing the classifier, which parameters should the optimizer update in the first experiment?',o:['Only the newly added classifier parameters.','All pretrained parameters, even though they are frozen.','No parameters at all.','Only the input image pixels.'],a:0,e:'Feature extraction keeps pretrained weights fixed and learns the new head. The optimizer should receive only parameters with requires_grad=True.'},
- q5:{q:'Why do we use a smaller learning rate for pretrained layers during fine-tuning?',o:['Pretrained weights already encode useful features; large updates can damage them.','It increases the number of classes automatically.','It prevents the need for validation.','It guarantees 100% accuracy.'],a:0,e:'Smaller updates reduce the risk of overwriting useful representations too aggressively. Validation is still required, and performance is never guaranteed.'}
+ q1:{q:'Which split should guide decisions such as selecting dropout rate or stopping epoch?',o:['The training split used for updating model weights','The final test split used only for final reporting','The validation split held out during model fitting','A duplicate training set with altered class labels'],a:2,e:'Validation data is used during development to compare configurations and monitor generalisation. The test set stays untouched until final evaluation.'},
+ q2:{q:'Which pattern is the clearest warning sign of overfitting?',o:['Training and validation loss both fall throughout training','Training accuracy rises while validation accuracy stalls','Both training and validation accuracy remain near chance','Training and validation loss stay almost identical'],a:1,e:'A widening gap, with training performance improving while validation performance stops improving or worsens, is a common sign the model is fitting training-specific details.'},
+ q3:{q:'What is the main parameter-count benefit of replacing Flatten with Global Average Pooling before a dense classifier?',o:['It expands every feature map into a larger image','It removes the need for convolutional filters entirely','It converts all target labels into one-hot vectors','It reduces each channel to one spatial average'],a:3,e:'GAP turns each H × W feature map into one value, so the dense classifier receives C values instead of H × W × C, often cutting dense-head parameters substantially.'},
+ q4:{q:'Which regularizer adds the sum of absolute weight values to the loss and can push some weights to exactly zero?',o:['L2 (Ridge)','L1 (Lasso)','Dropout','Global Average Pooling'],a:1,e:'L1 uses absolute values and encourages sparsity. L2 uses squared values and usually shrinks weights towards zero.'},
+ q5:{q:'Which technique randomly disables a fraction of activations during training?',o:['L2 penalty applied to the model’s weights','Batch normalization applied between network layers','Dropout applied to hidden-layer activations','Learning-rate scheduling across training epochs'],a:2,e:'Dropout randomly sets a proportion of activations to zero during training, which discourages co-adaptation. It is turned off during inference.'},
+ q6:{q:'What does early stopping monitor?',o:['The training batch size','A validation metric such as validation loss','The test accuracy after every epoch','The number of filters in each layer'],a:1,e:'It watches a validation metric, stops when improvement stalls, and can restore the best weights. Watching the test set instead would leak information from it.'},
+ q7:{q:'Which augmentation changes the brightness of an image while keeping its category label unchanged?',o:['Shifting the image from left to right','Rotating the image by a small angle','Cropping a smaller region of the image','Changing the overall image brightness'],a:3,e:'Brightness adjustment changes image intensity. Translation shifts content, rotation changes orientation, and cropping selects a region.'},
+ q8:{q:'Why change one factor at a time during a controlled experiment?',o:['It makes training faster','It helps identify which modification caused an observed change in performance','It guarantees every change improves accuracy','It removes the need for a validation set'],a:1,e:'With one change per experiment, a difference in results can be attributed to that change.'}
 };
 $$('[data-quiz]').forEach(host=>{const q=QZ[host.dataset.quiz],name='qz-'+host.dataset.quiz;const fb=h('div',{class:'qfb',role:'status','aria-live':'polite'}),fs=h('fieldset',{},h('legend',{class:'sr'},q.q));
   q.o.forEach((t,i)=>{const id=name+i,inp=h('input',{type:'radio',name,id}),row=h('div',{class:'qo'},inp,h('label',{for:id},t));
     inp.addEventListener('change',()=>{$$('.qo',fs).forEach(r=>r.classList.remove('right','wrong'));if(i===q.a){row.classList.add('right');fb.innerHTML='<b>Correct.</b> '+q.e;$$('input',fs).forEach(x=>x.disabled=true);}else{row.classList.add('wrong');fb.innerHTML='<b>Not quite.</b> Try another option.';}});fs.append(row);});
   host.append(h('p',{class:'ql'},'Check yourself'),h('p',{class:'qt'},q.q),fs,fb);});
 
-/* ---------- flashcards ---------- */
-[['Transfer learning?','Reusing knowledge learned on a source task for a target task.'],['Feature extraction?','Freeze the pretrained backbone and train the new head.'],['Fine-tuning?','Unfreeze some or all pretrained layers and continue training.'],['Why replace the classifier?','The target task has a different set of labels.'],['Why use ImageNet preprocessing?','To match the input distribution expected by the pretrained weights.'],['Why not use test accuracy for tuning?','It makes the final test estimate biased by repeated model selection.'],['Does transfer learning guarantee better accuracy?','No; validate it on the actual task.'],['What is a good first strategy for a small dataset?','Start with a frozen backbone and a new head, then test fine-tuning if needed.']
+/* flashcards */
+[['What is the purpose of convolution in a CNN?','To apply learned local filters that extract patterns and produce feature maps.'],
+ ['What did pooling do in the baseline CNN?','It reduced spatial dimensions by summarising local feature-map regions.'],
+ ['Why do we need validation data?','It gives feedback on generalisation during development without using the final test set for repeated tuning.'],
+ ['What is overfitting?','When a model fits training data well but does not generalise as well to unseen examples.'],
+ ['How do training and validation curves help detect it?','A widening gap, such as training loss falling while validation loss rises, can indicate overfitting.'],
+ ['Why should the test set stay untouched during tuning?','Repeated decisions based on test performance leak information from the test set and make the final estimate optimistic.'],
+ ['L1 vs. L2 regularization?','L1 adds the sum of absolute weights and can encourage sparsity; L2 adds the sum of squared weights and discourages large weights.'],
+ ['What does dropout do?','It randomly disables a fraction of activations during training to reduce co-adaptation.'],
+ ['What does early stopping monitor?','A validation metric such as validation loss; it stops when improvement stalls and can restore the best weights.'],
+ ['What does a learning-rate scheduler do?','It adjusts the learning rate during training, often reducing it when progress plateaus.'],
+ ['Why compare validation and test accuracy after modifications?','Validation metrics guide model selection; the held-out test metric estimates final performance after decisions are complete.'],
+ ['Does data augmentation guarantee higher accuracy?','No. It can improve robustness and reduce overfitting when transformations are label-preserving and appropriate, but unsuitable augmentation can hurt performance.'],
+ ['Why change one factor at a time?','It helps identify which modification caused an observed change in performance.']
 ].forEach(([q,a])=>{const b=h('button',{type:'button',class:'fc','aria-expanded':'false',style:'min-height:110px'},h('div',{class:'q'},q),h('span',{class:'hint'},'Click to reveal'),h('div',{class:'a'},a));b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true')));$('#fcs').append(b);});
 </script>
 </body>
